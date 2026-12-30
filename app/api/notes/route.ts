@@ -93,35 +93,35 @@ export async function GET(req: NextRequest) {
 
 
 
-export async function DELETE(
-    req: Request,
-    { params }: { params: Promise<{ id: string }> }
-) {
-    try {
-        await connectDB();
+// export async function DELETE(
+//     req: Request,
+//     { params }: { params: Promise<{ id: string }> }
+// ) {
+//     try {
+//         await connectDB();
 
-        const { id } = await params;
+//         const { id } = await params;
 
-        const deletedNote = await notes.findByIdAndDelete(id);
+//         const deletedNote = await notes.findByIdAndDelete(id);
 
-        if (!deletedNote) {
-            return NextResponse.json(
-                { message: "Note not found" },
-                { status: 404 }
-            );
-        }
+//         if (!deletedNote) {
+//             return NextResponse.json(
+//                 { message: "Note not found" },
+//                 { status: 404 }
+//             );
+//         }
 
-        return NextResponse.json(
-            { message: "Note deleted successfully" },
-            { status: 200 }
-        );
+//         return NextResponse.json(
+//             { message: "Note deleted successfully" },
+//             { status: 200 }
+//         );
 
-    } catch (error) {
-        console.error("DELETE ERROR:", error);
+//     } catch (error) {
+//         console.error("DELETE ERROR:", error);
 
-        return NextResponse.json(
-            { message: "Failed to delete note" },
-            { status: 500 }
-        );
-    }
-}
+//         return NextResponse.json(
+//             { message: "Failed to delete note" },
+//             { status: 500 }
+//         );
+//     }
+// }

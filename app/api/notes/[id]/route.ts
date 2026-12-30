@@ -5,17 +5,17 @@ import { NextResponse, NextRequest } from "next/server";
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
         await connectDB()
-        const {id}=await params
-        const noteDetails=await notes.findById(id)
-        return NextResponse.json(noteDetails,{status:200})
+        const { id } = await params
+        const noteDetails = await notes.findById(id)
+        return NextResponse.json(noteDetails, { status: 200 })
     }
-    catch(err){
-        return NextResponse.json("something went wrong",{status:500})
+    catch (err) {
+        return NextResponse.json("something went wrong", { status: 500 })
     }
 }
 
 export async function DELETE(
-    req: NextRequest,
+    req: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
@@ -23,9 +23,9 @@ export async function DELETE(
 
         const { id } = await params;
 
-        const noteDetails = await notes.findByIdAndDelete(id);
+        const deletedNote = await notes.findByIdAndDelete(id);
 
-        if (!noteDetails) {
+        if (!deletedNote) {
             return NextResponse.json(
                 { message: "Note not found" },
                 { status: 404 }
@@ -36,12 +36,9 @@ export async function DELETE(
             { message: "Note deleted successfully" },
             { status: 200 }
         );
-
     } catch (error) {
-        console.error("DELETE ERROR:", error);
-
         return NextResponse.json(
-            { message: "Something went wrong" },
+            { message: "Failed to delete note" },
             { status: 500 }
         );
     }

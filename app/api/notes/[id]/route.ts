@@ -14,18 +14,38 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     }
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(
+    req: NextRequest,
+    { params }: { params: Promise<{ id: string }> }
+) {
     try {
-        await connectDB()
-        const {id}=await params
-        const noteDetails=await notes.findByIdAndDelete(id)
-        return NextResponse.json(noteDetails,{status:200})
-    }
-    catch(err){
-        return NextResponse.json("something went wrong",{status:500})
+        await connectDB();
+
+        const { id } = await params;
+
+        const noteDetails = await notes.findByIdAndDelete(id);
+
+        if (!noteDetails) {
+            return NextResponse.json(
+                { message: "Note not found" },
+                { status: 404 }
+            );
+        }
+
+        return NextResponse.json(
+            { message: "Note deleted successfully" },
+            { status: 200 }
+        );
+
+    } catch (error) {
+        console.error("DELETE ERROR:", error);
+
+        return NextResponse.json(
+            { message: "Something went wrong" },
+            { status: 500 }
+        );
     }
 }
-
 // export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
 //     try {
 //         await connectDB()
